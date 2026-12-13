@@ -62,6 +62,7 @@ return {
 				preview = {
 					layout = "vertical",
 					vertical = "down:50%",
+					scrollbar = false,
 				},
 			},
 			keymap = {
