@@ -16,15 +16,6 @@ capabilities.textDocument.completion.completionItem.snippetSupport = false
 
 vim.lsp.enable({
 	"gopls",
-	"emmylua_ls",
-	"clangd",
-	"scala",
-	"dockerls",
-	"helm_ls",
-	"yamlls",
-	"jsonls",
-	"terraformls",
-	"bashls",
 	"rust_analyzer",
 })
 

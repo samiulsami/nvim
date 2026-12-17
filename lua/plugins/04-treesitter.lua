@@ -10,11 +10,6 @@ return {
 			extension = {
 				gotmpl = "gotmpl",
 			},
-			pattern = {
-				[".*/templates/.*%.tpl"] = "helm",
-				[".*/templates/.*%.ya?ml"] = "helm",
-				["helmfile.*%.ya?ml"] = "helm",
-			},
 		})
 
 		require("nvim-treesitter").install({
@@ -49,12 +44,8 @@ return {
 			"gitattributes",
 			"gitcommit",
 			"gitignore",
-			"java",
-			"scala",
 			"rust",
-			"latex",
 			"gotmpl",
-			"helm",
 		})
 
 		vim.api.nvim_create_autocmd("FileType", {

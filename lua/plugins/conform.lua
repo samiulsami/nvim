@@ -6,15 +6,11 @@ return {
 		conform.setup({
 			notify_on_error = false,
 			formatters_by_ft = {
-				lua = { "stylua" },
 				go = { "gofumpt", "goimports" },
 				cpp = { "clang-format" },
 				c = { "clang-format" },
-				yaml = { "yamlfix" },
 				rust = { "rustfmt", lsp_format = "fallback" },
-				json = { "fixjson" },
 				bash = { "shfmt" },
-				terraform = { "terraform_fmt" },
 				["*"] = { "trim_whitespace" },
 			},
 		})

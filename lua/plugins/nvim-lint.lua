@@ -3,16 +3,8 @@ return {
 	src = "https://github.com/mfussenegger/nvim-lint",
 	config = function()
 		require("lint").linters_by_ft = {
-			c = { "cpplint" },
-			cpp = { "cpplint" },
 			go = { "golangcilint" },
-			lua = { "luac" },
-			yaml = { "yamllint" },
 			bash = { "shellcheck" },
-			json = { "jsonlint" },
-			terraform = { "tflint" },
-			make = { "checkmake" },
-			java = { "checkstyle" },
 			rust = { "clippy" },
 		}
 		vim.keymap.set("n", "<leader>L", function()
