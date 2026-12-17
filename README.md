@@ -8,12 +8,6 @@
 - rustup
 - unzip
 
-#### jdtls (optional)
-- set up java (21+)<br>
-- download [jdtls latest](https://www.eclipse.org/downloads/download.php?file=/jdtls/snapshots/jdt-language-server-latest.tar.gz)<br>
-- Extract jdtls to `$XDG_DATA_HOME/eclipse_jdtls`, make sure you have the `plugins`/`bin`/etc. dirs in the `$XDG_DATA_HOME/eclipse_jdtls` folder<br>
-- if needed, follow the steps here https://github.com/mfussenegger/nvim-jdtls<br>
-
 #### Build from Source and Configure
 
 ```bash
@@ -29,7 +23,7 @@ nvim
 
 #### Set Neovim as Default Editor
 ```bash
-sudo echo "export EDITOR='nvim -f'" >> $HOME/.zshrc
+echo "export EDITOR='nvim -f'" >> $HOME/.zshrc
 git config --global core.editor 'nvim -f'
 ```
 ## Notes

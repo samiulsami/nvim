@@ -12,7 +12,6 @@ return {
 			json = { "jsonlint" },
 			terraform = { "tflint" },
 			make = { "checkmake" },
-			java = { "checkstyle" },
 			rust = { "clippy" },
 		}
 		vim.keymap.set("n", "<leader>L", function()

@@ -18,7 +18,6 @@ vim.lsp.enable({
 	"gopls",
 	"emmylua_ls",
 	"clangd",
-	"scala",
 	"dockerls",
 	"helm_ls",
 	"yamlls",

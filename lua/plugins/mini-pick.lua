@@ -1,5 +1,6 @@
 ---@type PluginSpec
 return {
+	-- default vim.ui.select UI (code actions, prompts); fzf-lua's ui_select is off
 	src = "https://github.com/echasnovski/mini.pick",
 	config = function()
 		local mini_pick = require("mini.pick")

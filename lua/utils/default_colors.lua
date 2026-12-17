@@ -13,10 +13,6 @@ M.set_colors = function()
 	vim.api.nvim_set_hl(0, "LspReferenceRead", { fg = "#000000", bg = lspref_color, bold = true, underline = true })
 	vim.api.nvim_set_hl(0, "LspReferenceWrite", { fg = "#000000", bg = lspref_color, bold = true, underline = true })
 
-	vim.api.nvim_set_hl(0, "SymbolUsageRounding", { italic = true })
-	vim.api.nvim_set_hl(0, "SymbolUsageContent", { fg = "#6a6a6a", italic = true })
-	vim.api.nvim_set_hl(0, "SymbolUsageRef", { fg = "#6f5a5a", italic = true })
-	vim.api.nvim_set_hl(0, "SymbolUsageImpl", { fg = "#5a5a6f", italic = true })
 	vim.api.nvim_set_hl(0, "Comment", { bg = "none", fg = "#6f7b69" })
 	vim.api.nvim_set_hl(0, "LspInlayHint", { fg = "#555555", bold = true, italic = true })
 

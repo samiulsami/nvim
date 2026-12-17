@@ -49,8 +49,6 @@ return {
 			"gitattributes",
 			"gitcommit",
 			"gitignore",
-			"java",
-			"scala",
 			"rust",
 			"latex",
 			"gotmpl",
