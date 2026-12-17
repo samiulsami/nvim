@@ -60,6 +60,31 @@ vim.api.nvim_create_autocmd("FocusGained", {
 	end,
 })
 
+-- No display (e.g. inside a container): copy to the host clipboard through the
+-- terminal with OSC 52. Pasting reads back what was last copied here, since
+-- tmux can't read the host clipboard; paste host text with the terminal instead.
+if not vim.env.WAYLAND_DISPLAY and not vim.env.DISPLAY then
+	local osc52 = require("vim.ui.clipboard.osc52")
+	local last = {}
+	local function copy(reg)
+		local send = osc52.copy(reg)
+		return function(lines, regtype)
+			last[reg] = { lines, regtype }
+			send(lines, regtype)
+		end
+	end
+	local function paste(reg)
+		return function()
+			return last[reg] or { {}, "v" }
+		end
+	end
+	vim.g.clipboard = {
+		name = "OSC 52 (copy only)",
+		copy = { ["+"] = copy("+"), ["*"] = copy("*") },
+		paste = { ["+"] = paste("+"), ["*"] = paste("*") },
+	}
+end
+
 vim.schedule(function()
 	vim.opt.clipboard = "unnamedplus"
 end)

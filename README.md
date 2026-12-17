@@ -1,38 +1,27 @@
-# Neovim Config Based on kickstart.nvim
+# Neovim config: container-minimal
+
+Trimmed branch for Incus dev containers: Go, Rust, C/C++ and shell.
+No Mason, Java, LeetCode or lazydev; every tool comes from the system package manager.
 
 #### Requirements
-- ripgrep
-- xclip/wl-clipboard
-- fzf
-- CMake
-- rustup
-- unzip
+- Neovim with `vim.pack` (tested on 0.14-dev)
+- ripgrep, fd, fzf, git, tree-sitter-cli, rustup (stable; builds blink.cmp)
+- LSP: gopls, rust-analyzer (`rustup component add rust-analyzer`)
+- Format/lint: gofumpt, goimports (go-tools), clang-format (clang), rustfmt, clippy,
+  shfmt, shellcheck, golangci-lint
 
-#### jdtls (optional)
-- set up java (21+)<br>
-- download [jdtls latest](https://www.eclipse.org/downloads/download.php?file=/jdtls/snapshots/jdt-language-server-latest.tar.gz)<br>
-- Extract jdtls to `$XDG_DATA_HOME/eclipse_jdtls`, make sure you have the `plugins`/`bin`/etc. dirs in the `$XDG_DATA_HOME/eclipse_jdtls` folder<br>
-- if needed, follow the steps here https://github.com/mfussenegger/nvim-jdtls<br>
-
-#### Build from Source and Configure
-
+#### Install into a container (from the host)
 ```bash
-git clone https://github.com/neovim/neovim.git $HOME/neovim
-cd $HOME/neovim
-make CMAKE_BUILD_TYPE=RelWithDebInfo
-sudo make install
-
-# Setup plugins
-git clone https://github.com/samiulsami/nvimconfig.git $HOME/.config/nvim
-nvim
+tar -C ~/.config --exclude=.git -c nvim | incus exec <name> -- tar -x -C /home/dev/.config
 ```
+Plugins install on first start.
 
-#### Set Neovim as Default Editor
-```bash
-sudo echo "export EDITOR='nvim -f'" >> $HOME/.zshrc
-git config --global core.editor 'nvim -f'
-```
+#### Clipboard
+With a display: wl-clipboard. Without one (containers, SSH): copy-only OSC 52, so paste
+with the terminal. `<leader>G` opens the line's Git web link, or copies it when there's
+no display.
+
 ## Notes
 - `<leader>` key is space
-- Press `<leader>sk` to search keybinds
-- Most plugin keybinds are defined in their respective `.lua` file in `./lua/plugins/*`
+- `<leader>sk` searches keybinds
+- Plugin keybinds live in `./lua/plugins/*`
